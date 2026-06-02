@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panduan & Alur Ujian Praktikum Jaringan Komputer</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .code-font {
+            font-family: 'Fira Code', monospace;
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col selection:bg-indigo-500 selection:text-white">
+
+    <!-- Header / Navbar -->
+    <header class="bg-slate-950/80 backdrop-blur-md border-b border-slate-800 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-3">
+                    <div class="bg-indigo-600 text-white p-2.5 rounded-xl shadow-lg shadow-indigo-500/20">
+                        <i class="fa-solid fa-network-wired text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-lg font-bold bg-gradient-to-r from-indigo-400 via-sky-400 to-emerald-400 bg-clip-text text-transparent">ASJ Praktikum Hub</h1>
+                        <p class="text-xs text-slate-400">Latihan Ujian Praktikum • Kelas X ASJ</p>
+                    </div>
+                </div>
+                <div class="hidden md:flex items-center gap-6 text-sm">
+                    <div class="flex items-center gap-2 text-indigo-400 bg-indigo-500/10 px-3 py-1.5 rounded-full border border-indigo-500/20">
+                        <span class="w-2 h-2 rounded-full bg-indigo-500 animate-pulse"></span>
+                        <span class="font-medium text-xs">Skenario Static IP</span>
+                    </div>
+                    <span class="text-slate-500">|</span>
+                    <span class="text-slate-400"><i class="fa-regular fa-clock mr-1.5 text-indigo-400"></i>90 Menit</span>
+                    <span class="text-slate-400"><i class="fa-solid fa-trophy mr-1.5 text-emerald-400"></i>100 Poin</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- Top Overview Stats / Toast Alert -->
+        <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-indigo-600 text-white px-5 py-3 rounded-xl shadow-2xl flex items-center gap-3 transition-all duration-300 transform translate-y-10 opacity-0">
+            <i class="fa-solid fa-circle-check text-xl"></i>
+            <span id="toast-msg" class="text-sm font-medium">Teks disalin ke clipboard!</span>
+        </div>
+
+        <!-- Hero Skenario -->
+        <div class="bg-gradient-to-r from-indigo-950 via-slate-900 to-slate-950 border border-slate-800 rounded-3xl p-6 sm:p-8 mb-8 relative overflow-hidden shadow-2xl">
+            <div class="absolute -right-20 -top-20 w-80 h-80 bg-indigo-600/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -left-20 -bottom-20 w-80 h-80 bg-emerald-600/5 rounded-full blur-3xl pointer-events-none"></div>
+            
+            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
+                <div class="lg:col-span-2">
+                    <span class="bg-indigo-500/10 text-indigo-300 border border-indigo-500/20 text-xs font-semibold px-3 py-1.5 rounded-full">Topik Utama: Linux Server & Wireless</span>
+                    <h2 class="text-3xl font-extrabold mt-4 text-white tracking-tight sm:text-4xl">Panduan Kolaborasi Ujian Praktikum</h2>
+                    <p class="mt-3 text-slate-300 leading-relaxed max-w-2xl">
+                        Skenario simulasi ini melibatkan kerjasama dua komputer (<strong class="text-indigo-400">Siswa A / Laptop A</strong> sebagai client nirkabel dan <strong class="text-emerald-400">Siswa B / Laptop B</strong> sebagai host server VM CentOS). Semua konfigurasi bersifat <strong class="text-amber-400 underline decoration-wavy decoration-1">STATIS</strong> tanpa bantuan DHCP dari Access Point.
+                    </p>
+                    <div class="mt-6 flex flex-wrap gap-3">
+                        <span class="bg-slate-800 border border-slate-700 text-slate-300 text-xs px-3 py-2 rounded-xl flex items-center gap-2">
+                            <i class="fa-solid fa-circle-exclamation text-amber-500"></i> No DHCP Server
+                        </span>
+                        <span class="bg-slate-800 border border-slate-700 text-slate-300 text-xs px-3 py-2 rounded-xl flex items-center gap-2">
+                            <i class="fa-solid fa-camera text-sky-400"></i> Wajib Dokumentasi (Screenshot)
+                        </span>
+                        <span class="bg-slate-800 border border-slate-700 text-slate-300 text-xs px-3 py-2 rounded-xl flex items-center gap-2">
+                            <i class="fa-solid fa-shield-halved text-emerald-400"></i> SSH & Firewall Aman
+                        </span>
+                    </div>
+                </div>
+                <!-- Dynamic Interactive Progress Meter -->
+                <div class="bg-slate-900/60 border border-slate-800 rounded-2xl p-5 flex flex-col justify-between h-full">
+                    <div>
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="text-sm font-semibold text-slate-300">Skor Mandiri Anda</span>
+                            <span id="score-percent" class="text-2xl font-black text-emerald-400">0/100</span>
+                        </div>
+                        <div class="w-full bg-slate-800 rounded-full h-3 mb-4">
+                            <div id="score-bar" class="bg-gradient-to-r from-indigo-500 to-emerald-500 h-3 rounded-full transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-400 leading-relaxed mb-4">
+                        Gunakan check-list di dalam tab langkah-langkah pengerjaan untuk memantau poin yang sudah Anda raih.
+                    </p>
+                    <button onclick="resetAllCheckboxes()" class="w-full py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white rounded-xl text-xs font-semibold transition-all border border-slate-700/60 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-rotate-left"></i> Reset Progress Latihan
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="flex flex-wrap gap-2 border-b border-slate-800 pb-3 mb-8">
+            <button onclick="switchTab('topologi')" id="btn-topologi" class="tab-btn px-5 py-3 rounded-xl font-bold text-sm transition-all flex items-center gap-2 bg-indigo-600 text-white shadow-lg shadow-indigo-500/10">
+                <i class="fa-solid fa-diagram-project"></i> 1. Topologi & IP
+            </button>
+            <button onclick="switchTab('laptop-a')" id="btn-laptop-a" class="tab-btn px-5 py-3 rounded-xl font-bold text-sm transition-all flex items-center gap-2 bg-slate-800 text-slate-400 hover:bg-slate-700/50 hover:text-slate-200">
+                <i class="fa-solid fa-wifi"></i> 2. Laptop A (Siswa A)
+            </button>
+            <button onclick="switchTab('laptop-b')" id="btn-laptop-b" class="tab-btn px-5 py-3 rounded-xl font-bold text-sm transition-all flex items-center gap-2 bg-slate-800 text-slate-400 hover:bg-slate-700/50 hover:text-slate-200">
+                <i class="fa-solid fa-server"></i> 3. Laptop B (Siswa B)
+            </button>
+            <button onclick="switchTab('scp')" id="btn-scp" class="tab-btn px-5 py-3 rounded-xl font-bold text-sm transition-all flex items-center gap-2 bg-slate-800 text-slate-400 hover:bg-slate-700/50 hover:text-slate-200">
+                <i class="fa-solid fa-file-arrow-up"></i> 4. Transfer SCP (Bersama)
+            </button>
+            <button onclick="switchTab('troubleshoot')" id="btn-troubleshoot" class="tab-btn px-5 py-3 rounded-xl font-bold text-sm transition-all flex items-center gap-2 bg-slate-800 text-slate-400 hover:bg-slate-700/50 hover:text-slate-200">
+                <i class="fa-solid fa-bug-slash"></i> 5. Troubleshooting & Lisan
+            </button>
+        </div>
+
+        <!-- TAB CONTENT 1: TOPOLOGI & ACUAN IP -->
+        <div id="content-topologi" class="tab-content block space-y-8">
+            <!-- Topology Diagram & Visualization -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Visual Topology Component -->
+                <div class="lg:col-span-7 bg-slate-950 border border-slate-800 rounded-3xl p-6 relative overflow-hidden flex flex-col justify-between">
+                    <div class="absolute inset-0 bg-[linear-gradient(to_right,#020617_1px,transparent_1px),linear-gradient(to_bottom,#020617_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] opacity-30"></div>
+                    
+                    <div class="relative z-10 mb-6">
+                        <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-network-wired text-indigo-500"></i> Diagram Aliran Sinyal Jaringan
+                        </h3>
+                        <p class="text-xs text-slate-400">Hubungan interkoneksi fisik dan virtual antar perangkat selama ujian.</p>
+                    </div>
+
+                    <!-- Interactive Topologi Map Graphic -->
+                    <div class="relative z-10 py-6 flex flex-col items-center justify-center gap-6">
+                        <!-- Laptop A Row -->
+                        <div class="flex flex-col items-center w-full max-w-md">
+                            <div class="bg-indigo-950 border-2 border-indigo-500/50 p-4 rounded-2xl w-full text-center shadow-lg hover:border-indigo-400 transition-all">
+                                <div class="text-xs font-semibold text-indigo-300 uppercase tracking-wider">Laptop A (Siswa A)</div>
+                                <div class="text-sm font-bold text-white mt-1">Windows / Mac Client</div>
+                                <div class="mt-2 text-[11px] code-font bg-slate-900/80 px-2 py-1 rounded text-indigo-400 inline-block">IP: 192.168.10.10</div>
+                            </div>
+                            <!-- Wireless link to AP -->
+                            <div class="h-10 w-0.5 border-r-2 border-dashed border-indigo-500/50 flex items-center justify-center relative">
+                                <i class="fa-solid fa-wifi text-indigo-400 text-xs absolute animate-bounce"></i>
+                            </div>
+                        </div>
+
+                        <!-- AP Row -->
+                        <div class="flex flex-col items-center w-full max-w-sm">
+                            <div class="bg-slate-900 border-2 border-slate-700 p-3 rounded-2xl w-2/3 text-center shadow-lg relative">
+                                <span class="absolute -top-2.5 left-1/2 transform -translate-x-1/2 bg-amber-500/20 text-amber-300 text-[9px] font-bold px-2 py-0.5 rounded-full border border-amber-500/30">TANPA DHCP</span>
+                                <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Access Point</div>
+                                <div class="text-sm font-bold text-white mt-0.5">Gateway Jaringan</div>
+                                <div class="mt-1.5 text-[11px] code-font bg-slate-950 px-2 py-1 rounded text-amber-400 inline-block">IP: 192.168.10.1</div>
+                            </div>
+                            <!-- Wired link to Laptop B -->
+                            <div class="h-10 w-0.5 border-r-2 border-slate-500 flex items-center justify-center relative">
+                                <div class="w-1.5 h-1.5 bg-sky-400 rounded-full absolute animate-ping"></div>
+                            </div>
+                        </div>
+
+                        <!-- Laptop B & VM Row -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 w-full max-w-2xl relative">
+                            <!-- Laptop B -->
+                            <div class="bg-emerald-950 border-2 border-emerald-500/50 p-4 rounded-2xl text-center shadow-lg hover:border-emerald-400 transition-all flex flex-col justify-between">
+                                <div>
+                                    <div class="text-xs font-semibold text-emerald-300 uppercase tracking-wider">Laptop B (Siswa B)</div>
+                                    <div class="text-sm font-bold text-white mt-1">Host OS (Ethernet Client)</div>
+                                </div>
+                                <div class="mt-2 text-[11px] code-font bg-slate-900/80 px-2 py-1 rounded text-emerald-400 inline-block self-center">IP: 192.168.10.20</div>
+                            </div>
+
+                            <!-- Bridged VM -->
+                            <div class="bg-red-950 border-2 border-red-500/50 p-4 rounded-2xl text-center shadow-lg hover:border-red-400 transition-all flex flex-col justify-between relative">
+                                <div class="absolute -top-2.5 right-3 bg-red-500 text-white text-[9px] font-bold px-2 py-0.5 rounded-full animate-pulse">
+                                    SERVER
+                                </div>
+                                <div>
+                                    <div class="text-xs font-semibold text-red-300 uppercase tracking-wider">CentOS 7/8 VM</div>
+                                    <div class="text-sm font-bold text-white mt-1">VirtualBox (Bridged Adapter)</div>
+                                </div>
+                                <div class="mt-2 text-[11px] code-font bg-slate-900/80 px-2 py-1 rounded text-red-400 inline-block self-center">IP: 192.168.10.30 (SSH)</div>
+                            </div>
+                            
+                            <!-- Connecting Bridge Line -->
+                            <div class="hidden md:block absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-8 h-0.5 bg-slate-500/50 border-t border-dashed border-slate-400"></div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 bg-slate-900/50 border border-slate-800/80 rounded-xl p-4 text-xs text-slate-400 leading-relaxed flex items-start gap-3">
+                        <i class="fa-solid fa-circle-info text-indigo-400 text-base mt-0.5"></i>
+                        <span>
+                            <strong>Mengapa Bridged Adapter?</strong> Mode Bridged membuat VirtualBox menghubungkan VM CentOS langsung ke jaringan fisik melalui adapter Ethernet Laptop B. Sehingga Laptop A yang terhubung ke WiFi AP dapat langsung "melihat" dan meremote VM seolah-olah VM tersebut adalah komputer fisik terpisah.
+                        </span>
+                    </div>
+                </div>
+
+                <!-- IP Addressing Table & General Checklist -->
+                <div class="lg:col-span-5 flex flex-col gap-6">
+                    <!-- Table Card -->
+                    <div class="bg-slate-950 border border-slate-800 rounded-3xl p-6 shadow-xl">
+                        <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+                            <i class="fa-solid fa-table text-indigo-500"></i> Tabel Alokasi IP Address
+                        </h3>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-xs border-collapse">
+                                <thead>
+                                    <tr class="border-b border-slate-800 text-slate-400 uppercase tracking-wider">
+                                        <th class="py-2.5 pb-2">Perangkat</th>
+                                        <th class="py-2.5 pb-2">IP Address</th>
+                                        <th class="py-2.5 pb-2">Subnet Mask / GW</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-800/50">
+                                    <tr class="hover:bg-slate-900/30">
+                                        <td class="py-3 font-semibold text-slate-300">Access Point</td>
+                                        <td class="py-3 code-font text-amber-400">192.168.10.1</td>
+                                        <td class="py-3 text-slate-400">255.255.255.0<br><span class="text-[10px]">GW: 192.168.10.1</span></td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-900/30">
+                                        <td class="py-3 font-semibold text-indigo-400">Laptop A (WiFi)</td>
+                                        <td class="py-3 code-font text-indigo-400">192.168.10.10</td>
+                                        <td class="py-3 text-slate-400">255.255.255.0<br><span class="text-[10px]">GW: 192.168.10.1</span></td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-900/30">
+                                        <td class="py-3 font-semibold text-emerald-400">Laptop B (Host)</td>
+                                        <td class="py-3 code-font text-emerald-400">192.168.10.20</td>
+                                        <td class="py-3 text-slate-400">255.255.255.0<br><span class="text-[10px]">GW: 192.168.10.1</span></td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-900/30">
+                                        <td class="py-3 font-semibold text-red-400">CentOS VM (SSH)</td>
+                                        <td class="py-3 code-font text-red-400">192.168.10.30</td>
+                                        <td class="py-3 text-slate-400">255.255.255.0<br><span class="text-[10px]">GW: 192.168.10.1</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-slate-800 text-xs space-y-1 text-slate-400">
+                            <div class="flex justify-between"><span>Network ID:</span><span class="code-font text-white">192.168.10.0/24</span></div>
+                            <div class="flex justify-between"><span>Broadcast IP:</span><span class="code-font text-white">192.168.10.255</span></div>
+                            <div class="flex justify-between"><span>Primary DNS:</span><span class="code-font text-sky-400">8.8.8.8</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Petunjuk Umum Checklist -->
+                    <div class="bg-gradient-to-br from-indigo-950/40 to-slate-900 border border-slate-800 rounded-3xl p-6">
+                        <h3 class="text-base font-bold text-white mb-3">
+                            <i class="fa-solid fa-list-check text-indigo-400 mr-2"></i>Persiapan Ujian & Regulasi
+                        </h3>
+                        <ul class="space-y-3 text-xs text-slate-300">
+                            <li class="flex gap-2.5 items-start">
+                                <i class="fa-solid fa-chevron-right text-indigo-500 mt-1"></i>
+                                <span>Buat folder berformat <code class="code-font text-amber-300 px-1.5 py-0.5 bg-slate-800 rounded">UJIAN_[NAMA]_[NOABSEN]</code> di Desktop masing-masing laptop untuk file screenshot.</span>
+                            </li>
+                            <li class="flex gap-2.5 items-start">
+                                <i class="fa-solid fa-chevron-right text-indigo-500 mt-1"></i>
+                                <span>Setiap screenshot harus memperlihatkan terminal/CMD dengan IP yang sesuai dan waktu pengerjaan.</span>
+                            </li>
+                            <li class="flex gap-2.5 items-start">
+                                <i class="fa-solid fa-chevron-right text-indigo-500 mt-1"></i>
+                                <span>Pastikan kabel LAN (UTP) antara AP dan Laptop B sudah terpasang stabil sebelum memulai konfigurasi IP.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB CONTENT 2: LAPTOP A (SISWA A) -->
+        <div id="content-laptop-a" class="tab-content hidden space-y-6">
+            <!-- Header Section -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-indigo-950/30 border border-indigo-500/20 rounded-2xl p-5">
+                <div>
+                    <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-wifi text-indigo-400"></i> Alur Kerja Laptop A (Siswa A)
+                    </h3>
+                    <p class="text-xs text-slate-400 mt-1">Peran: Client WiFi, Remote Operator Server, Pengirim Berkas, & Analis Sinyal.</p>
+                </div>
+                <!-- OS Selector Switcher -->
+                <div class="flex bg-slate-900 p-1 rounded-xl border border-slate-800 self-start sm:self-center">
+                    <button onclick="toggleLaptopAOS('win')" id="btn-os-win" class="px-4 py-1.5 rounded-lg text-xs font-bold transition-all bg-indigo-600 text-white">
+                        <i class="fa-brands fa-windows mr-1.5"></i> Windows
+                    </button>
+                    <button onclick="toggleLaptopAOS('mac')" id="btn-os-mac" class="px-4 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-400 hover:text-white">
+                        <i class="fa-brands fa-apple mr-1.5"></i> macOS
+                    </button>
+                </div>
+            </div>
+
+            <!-- Steps Progress Checklist -->
+            <div class="space-y-4">
+                
+                <!-- STEP 1: Wireless Connection & IP Static -->
+                <div class="bg-slate-950 border border-slate-800 rounded-3xl p-6 transition-all hover:border-slate-700">
+                    <div class="flex items-start justify-between gap-4">
+                        <div class="flex items-start gap-4">
+                            <div class="bg-indigo-600/10 text-indigo-400 w-10 h-10 rounded-xl flex items-center justify-center font-bold flex-shrink-0 border border-indigo-500/20">1</div>
+                            <div>
+                                <h4 class="text-base font-bold text-white">Konfigurasi IP Statis pada Adapter WiFi</h4>
+                                <p class="text-xs text-slate-400 mt-1">Sambungkan ke Access Point Ujian terlebih dahulu, lalu atur IP manual.</p>
+                            </div>
+                        </div>
+                        <label class="flex items-center gap-2 cursor-pointer bg-slate-900 px-3 py-1.5 rounded-xl border border-slate-800 hover:bg-slate-850">
+                            <input type="checkbox" class="task-checkbox" data-points="6" onchange="calculateScore()">
+                            <span class="text-xs font-bold text-indigo-400">+6 Poin</span>
+                        </label>
+                    </div>
+
+                    <!-- Dynamic OS Visual Guides -->
+                    <!-- WINDOWS GUIDE -->
+                    <div id="guide-win-1" class="mt-4 pt-4 border-t border-slate-800/80 space-y-3">
+                        <p class="text-xs text-slate-300">
+                            <strong>Langkah GUI Windows:</strong><br>
+                            1. Tekan <kbd class="px-1.5 py-0.5 bg-slate-800 text-white rounded text-[10px]">Win + R</kbd>, ketik <code class="code-font text-indigo-400">ncpa.cpl</code> dan klik OK.<br>
+                            2. Klik kanan pada adapter <strong>Wi-Fi</strong> > Pilih <strong>Properties</strong>.<br>
+                            3. Double-klik <strong>Internet Protocol Version 4 (TCP/IPv4)</strong>.<br>
+                            4. Pilih <strong>"Use the following IP address"</strong> dan isi nilai di bawah ini:
+                        </p>
+                        <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
+                            <div><div class="text-slate-400 text-[10px] uppercase">IP Address</div><div class="code-font font-bold text-white mt-1">192.168.10.10</div></div>
+                            <div><div class="text-slate-400 text-[10px] uppercase">Subnet Mask</div><div class="code-font font-bold text-white mt-1">255.255.255.0</div></div>
+                            <div><div class="text-slate-400 text-[10px] uppercase">Gateway</div><div class="code-font font-bold text-white mt-1">192.168.10.1</div></div>
+                            <div><div class="text-slate-400 text-[10px] uppercase">Preferred DNS</div><div class="code-font font-bold text-sky-400 mt-1">8.8.8.8</div></div>
+                        </div>
+                    </div>
+                    <!-- MAC GUIDE -->
+                    <div id="guide-mac-1" class="mt-4 pt-4 border-t border-slate-800/80 space-y-3 hidden">
+                        <p class="text-xs text-slate-300">
+                            <strong>Langkah Terminal macOS (Lebih Cepat):</strong><br>
+                            Buka Terminal dan jalankan perintah di bawah untuk mengeset IP static pada interface Wi-Fi (<code class="code-font text-amber-300">en0</code>):
+                        </p>
+                        <div class="relative bg-slate-900 border border-slate-800 rounded-xl p-3">
+                            <pre class="code-font text-xs text-indigo-400 overflow-x-auto pr-12">sudo ifconfig en0 192.168.10.10 netmask 255.255.255.0
+sudo route add default 192.168.10.1</pre>
+                            <button onclick="copyToClipboard('sudo ifconfig en0 192.168.10.10 netmask 255.255.255.0 && sudo route add default 192.168.10.1')" class="absolute top-2.5 right-3 bg-slate-850 hover:bg-slate-800 text-slate-400 hover:text-white p-2 rounded-lg text-xs transition-all border border-slate-800">
+                                <i class="fa-regular fa-copy"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 2: Connection Verification -->
+                <div class="bg-slate-950 border border-slate-800 rounded-3xl p-6 transition-all hover:border-slate-700">
+                    <div class="flex items-start justify-between gap-4">
+                        <div class="flex items-start gap-4">
+                            <div class="bg-indigo-600/10 text-indigo-400 w-10 h-10 rounded-xl flex items-center justify-center font-bold flex-shrink-0 border border-indigo-500/20">2</div>
+                            <div>
+                                <h4 class="text-base font-bold text-white">Verifikasi Konektivitas & Cek IP Terpasang</h4>
+                                <p class="text-xs text-slate-400 mt-1">Pastikan laptop Anda telah mendapat konfigurasi yang benar dan bisa berkomunikasi dengan server CentOS.</p>
+                            </div>
+                        </div>
+                        <label class="flex items-center gap-2 cursor-pointer bg-slate-900 px-3 py-1.5 rounded-xl border border-slate-800 hover:bg-slate-850">
+                            <input type="checkbox" class="task-checkbox" data-points="5" onchange="calculateScore()">
+                            <span class="text-xs font-bold text-indigo-400">+5 Poin</span>
+                        </label>
+                    </div>
+
+                    <!-- WINDOWS VERIFY -->
+                    <div id="guide-win-2" class="mt-4 pt-4 border-t border-slate-800/80 space-y-4">
+                        <div>
+                            <span class="text-[10px] uppercase font-bold text-slate-500 tracking-wider">Perintah 1: Periksa IP Address Terpasang</span>
+                            <div class="relative bg-slate-900 border border-slate-800 rounded-xl p-3 mt-1">
+                                <pre class="code-font text-xs text-emerald-400 overflow-x-auto pr-12">ipconfig</pre>
+                                <button onclick="copyToClipboard('ipconfig')" class="absolute top-2.5 right-3 bg-slate-850 hover:bg-slate-850 p-2 rounded-lg text-xs border border-slate-800 text-slate-400 hover:text-white transition-all"><i class="fa-regular fa-copy"></i></button>
+                            </div>
+                        </div>
+                        <div>
+                            <span class="text-[10px] uppercase font-bold text-slate-500 tracking-wider">Perintah 2: Ping Ke VM CentOS Server (Laptop B)</span>
+                            <div class="relative bg-slate-900 border border-slate-800 rounded-xl p-3 mt-1">
+                                <pre class="code-font text-xs text-emerald-400 overflow-x-auto pr-12">ping 192.168.10.30</pre>
+                                <button onclick="copyToClipboard('ping 192.168.10.30')" class="absolute top-2.5 right-3 bg-slate-850 hover:bg-slate-850 p-2 rounded-lg text-xs border border-slate-800 text-slate-400 hover:text-white transition-all"><i class="fa-regular fa-copy"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- MAC VERIFY -->
+                    <div id="guide-mac-2" class="mt-4 pt-4 border-t border-slate-800/80 space-y-4 hidden">
+                        <div>
+                            <span class="text-[10px] uppercase font-bold text-slate-500 tracking-wider">Perintah 1: Periksa Interface WiFi</span>
+                            <div class="relative bg-slate-900 border border-slate-800 rounded-xl p-3 mt-1">
+                                <pre class="code-font text-xs text-emerald-400 overflow-x-auto pr-12">ifconfig en0</pre>
+                                <button onclick="copyToClipboard('ifconfig en0')" class="absolute top-2.5 right-3 bg-slate-850 p-2 rounded-lg text-xs border border-slate-800 text-slate-400 hover:text-white transition-all"><i class="fa-regular fa-copy"></i></button>
+                            </div>
+                        </div>
+                        <div>
+                            <span class="text-[10px] uppercase font-bold text-slate-500 tracking-wider">Perintah 2: Ping Ke VM CentOS Server</span>
+                            <div class="relative bg-slate-900 border border-slate-800 rounded-xl p-3 mt-1">
+                                <pre class="code-font text-xs text-emerald-400 overflow-x-auto pr-12">ping -c 4 192.168.10.30</pre>
+                                <button onclick="copyToClipboard('ping -c 4 192.168.10.30')" class="absolute top-2.5 right-3 bg-slate-850 p-2 rounded-lg text-xs border border-slate-800 text-slate-400 hover:text-white transition-all"><i class="fa-regular fa-copy"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 3: Remote SSH connection -->
+                <div class="bg-slate-950 border border-slate-800 rounded-3xl p-6 transition-all hover:border-slate-700">
+                    <div class="flex items-start justify-between gap-4">
+                        <div class="flex items-start gap-4">
+                            <div class="bg-indigo-600/10 text-indigo-400 w-10 h-10 rounded-xl flex items-center justify-center font-bold flex-shrink-0 border border-indigo-500/20">3</div>
+                            <div>
+                                <h4 class="text-base font-bold text-white">Koneksi SSH Remote Server</h4>
+                                <p class="text-xs text-slate-400 mt-1">Lakukan remote terminal ke CentOS Server dan kumpulkan informasi sistem.</p>
+                            </div>
+                        </div>
+                        <label class="flex items-center gap-2 cursor-pointer bg-slate-900 px-3 py-1.5 rounded-xl border border-slate-800 hover:bg-slate-850">
+                            <input type="checkbox" class="task-checkbox" data-points="3" onchange="calculateScore()">
+                            <span class="text-xs font-bold text-indigo-400">+3 Poin</span>
+                        </label>
+                    </div>
+
+                    <div class="mt-4 pt-4 border-t border-slate-800/80 space-y-4">
+                        <p class="text-xs text-slate-300">
+                            Hubungkan ke VM menggunakan user siswa baru yang telah dibuat di Laptop B (contoh di bawah menggunakan nomor absen <code class="code-font text-amber-300">siswa05</code>):
+                        </p>
+                        <div class="relative bg-slate-900 border border-slate-800 rounded-xl p-3">
+                            <pre class="code-font text-xs text-indigo-400 overflow-x-auto pr-12">ssh siswa05@192.168.10.30</pre>
+                            <button onclick="copyToClipboard('ssh siswa05@192.168.10.30')" class="absolute top-2.5 right-3 bg-slate-850 p-2 rounded-lg text-xs border border-slate-800 text-slate-400 hover:text-white transition-all"><i class="fa-regular fa-copy"></i></button>
+                        </div>
+                        <p class="text-xs text-slate-400 bg-indigo-950/20 p-3 rounded-lg border border-indigo-500/10">
+                            <i class="fa-solid fa-lightbulb text-indigo-400 mr-2"></i><strong>Tips Keamanan SSH Pertama Kali:</strong> Saat pertama kali menghubungkan, terminal akan menanyakan <em>fingerprint authenticity</em>. Ketik <code class="code-font text-white bg-slate-850 px-1.5 py-0.5 rounded">yes</code> lalu tekan Enter, kemudian masukkan password user.
+                        </p>
+                        <div>
+                            <span class="text-[10px] uppercase font-bold text-slate-500 tracking-wider">Perintah Setelah Berhasil Login (Wajib Di-Screenshot):</span>
+                            <div class="relative bg-slate-900 border border-slate-800 rounded-xl p-3 mt-1">
+                                <pre class="code-font text-xs text-emerald-400 overflow-x-auto pr-12">whoami && hostname && ip addr show && uname -r && uptime</pre>
+                                <button onclick="copyToClipboard('whoami && hostname && ip addr show && uname -r && uptime')" class="absolute top-2.5 right-3 bg-slate-850 p-2 rounded-lg text-xs border border-slate-800 text-slate-400 hover:text-white transition-all"><i class="fa-regular fa-copy"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 4: Wireless Diagnostics (Soal 4) -->
+                <div class="bg-slate-950 border border-slate-800 rounded-3xl p-6 transition-all hover:border-slate-700">
+                    <div class="flex items-start justify-between gap-4">
+                        <div class="flex items-start gap-4">
+                            <div class="bg-indigo-600/10 text-indigo-400 w-10 h-10 rounded-xl flex items-center justify-center font-bold flex-shrink-0 border border-indigo-500/20">4</div>
+                            <div>
+                                <h4 class="text-base font-bold text-white">Analisis Jaringan Wireless & Traceroute (Soal 4)</h4>
+                                <p class="text-xs text-slate-400 mt-1">Tampilkan detail koneksi sinyal WiFi nirkabel aktif dan lakukan audit rute paket (traceroute).</p>
+                            </div>
+                        </div>
+                        <label class="flex items-center gap-2 cursor-pointer bg-slate-900 px-3 py-1.5 rounded-xl border border-slate-800 hover:bg-slate-850">
+                            <input type="checkbox" class="task-checkbox" data-points="15" onchange="calculateScore()">
+                            <span class="text-xs font-bold text-indigo-400">+15 Poin</span>
+                        </label>
+                    </div>
+
+                    <div class="mt-4 pt-4 border-t border-slate-800/80 space-y-4">
+                        <!-- DIAGNOSTICS - WIN -->
+                        <div id="guide-win-4" class="space-y-4">
+                            <div>
+                                <span class="text-[10px] uppercase font-bold text-slate-500 tracking-wider">A. Menampilkan Detail Sinyal WiFi Terhubung</span>
+                                <div class="relative bg-slate-900 border border-slate-800 rounded-xl p-3 mt-1">
+                                    <pre class="code-font text-xs text-indigo-400 overflow-x-auto pr-12">netsh wlan show interfaces</pre>
+                                    <button onclick="copyToClipboard('netsh wlan show interfaces')" class="absolute top-2.5 right-3 bg-slate-850 p-2 rounded-lg text-xs border border-slate-800 text-slate-400 hover:text-white transition-all"><i class="fa-regular fa-copy"></i></button>
+                                </div>
+                            </div>
+                            <div>
+                                <span class="text-[10px] uppercase font-bold text-slate-500 tracking-wider font-semibold">B. Perintah Audit Traceroute ke CentOS VM</span>
+                                <div class="relative bg-slate-900 border border-slate-800 rounded-xl p-3 mt-1">
+                                    <pre class="code-font text-xs text-indigo-400 overflow-x-auto pr-12">tracert 192.168.10.30</pre>
+                                    <button onclick="copyToClipboard('tracert 192.168.10.30')" class="absolute top-2.5 right-3 bg-slate-850 p-2 rounded-lg text-xs border border-slate-800 text-slate-400 hover:text-white transition-all"><i class="fa-regular fa-copy"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- DIAGNOSTICS - MAC -->
+                        <div id="guide-mac-4" class="space-y-4 hidden">
+                            <div>
+                                <span class="text-[10px] uppercase font-bold text-slate-500 tracking-wider">A. Menampilkan Informasi Wireless macOS</span>
+                                <div class="relative bg-slate-900 border border-slate-800 rounded-xl p-3 mt-1">
+                                    <pre class="code-font text-xs text-indigo-400 overflow-x-auto pr-12">/System/Library/PrivateFrameworks/Apple80211.framework/Versions/Current/Resources/airport -I</pre>
+                                    <button onclick="copyToClipboard('/System/Library/PrivateFrameworks/Apple80211.framework/Versions/Current/Resources/airport -I')" class="absolute top-2.5 right-3 bg-slate-850 p-2 rounded-lg text-xs border border-slate-800 text-slate-400 hover:text-white transition-all"><i class="fa-regular fa-copy"></i></button>
+                                </div>
+                            </div>
+                            <div>
+                                <span class="text-[10px] uppercase font-bold text-slate-500 tracking-wider">B. Perintah Audit Traceroute ke CentOS VM</span>
+                                <div class="relative bg-slate-900 border border-slate-800 rounded-xl p-3 mt-1">
+                                    <pre class="code-font text-xs text-indigo-400 overflow-x-auto pr-12">traceroute 192.168.10.30</pre>
+                                    <button onclick="copyToClipboard('traceroute 192.168.10.30')" class="absolute top-2.5 right-3 bg-slate-850 p-2 rounded-lg text-xs border border-slate-800 text-slate-400 hover:text-white transition-all"><i class="fa-regular fa-copy"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-4 bg-slate-900/60 border border-slate-800 rounded-2xl">
+                            <span class="text-xs font-bold text-amber-400 block mb-1"><i class="fa-solid fa-circle-question mr-1"></i>Analisis Jalur Paket (Traceroute):</span>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Jalur traceroute hanya akan memakan <strong class="text-white">1 hop saja</strong>. Mengapa? Karena Laptop A dan VM CentOS berada dalam satu segmen subnet yang sama (<code class="code-font text-indigo-300">192.168.10.0/24</code>) tanpa melewati router eksternal (Layer 3 Routing). Transmisi data diproses di Layer 2 (Switching) oleh Access Point.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- TAB CONTENT 3: LAPTOP B (SISWA B) -->
+        <div id="content-laptop-b" class="tab-content hidden space-y-6">
+            <!-- Header Section -->
+            <div class="flex items-center justify-between bg-emerald-950/30 border border-emerald-500/20 rounded-2xl p-5">
+                <div>
+                    <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-server text-emerald-400"></i> Alur Kerja Laptop B (Siswa B)
+                    </h3>
+                    <p class="text-xs text-slate-400 mt-1">Peran: Host Virtualisasi, Admin Utama Server CentOS, & Konfigurator Keamanan Layanan.</p>
+                </div>
+                <span class="text-xs bg-emerald-500/10 text-emerald-300 px-3 py-1.5 rounded-full border border-emerald-500/20 font-bold">
+                    Server Role
+                </span>
+            </div>
+
+            <!-- Steps Progress Checklist -->
+            <div class="space-y-4">
+                
+                <!-- STEP 1: VirtualBox Bridged Setup -->
+                <div class="bg-slate-950 border border-slate-800 rounded-3xl p-6 transition-all hover:border-slate-700">
+                    <div class="flex items-start justify-between gap-4">
+                        <div class="flex items-start gap-4">
+                            <div class="bg-emerald-600/10 text-emerald-400 w-10 h-10 rounded-xl flex items-center justify-center font-bold flex-shrink-0 border border-emerald-500/20">1</div>
+                            <div>
+                                <h4 class="text-base font-bold text-white">Konfigurasi VirtualBox Network Adapter (Sebelum VM Menyala)</h4>
+                                <p class="text-xs text-slate-400 mt-1">Penting agar sistem operasi CentOS dapat memiliki akses fisik ke segmen jaringan nirkabel.</p>
+                            </div>
+                        </div>
+                        <span class="bg-slate-900 border border-slate-800 text-slate-500 text-xs px-3 py-1.5 rounded-xl font-bold">Prasyarat Utama</span>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-slate-800/80 text-xs text-slate-300 space-y-2">
+                        <p class="leading-relaxed">
+                            Buka VirtualBox > Pilih mesin <strong>CentOS VM</strong> > Klik menu <strong>Settings</strong> > Klik bagian <strong>Network</strong>.
+                        </p>
+                        <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-2">
+                            <div class="flex justify-between border-b border-slate-800 pb-2">
+                                <span class="text-slate-400">Enable Network Adapter:</span>
+                                <span class="font-bold text-white"><i class="fa-solid fa-circle-check text-emerald-400 mr-1.5"></i> Centang / Aktif</span>
+                            </div>
+                            <div class="flex justify-between border-b border-slate-800 pb-2">
+                                <span class="text-slate-400">Attached to (Dihubungkan ke):</span>
+                                <span class="font-bold text-emerald-400">Bridged Adapter</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-400">Name (Adapter yang Aktif):</span>
+                                <span class="font-bold text-indigo-400">Pilih Interface Ethernet / Wi-Fi Host</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 2: CentOS Static IP Configuration -->
+                <div class="bg-slate-950 border border-slate-800 rounded-3xl p-6 transition-all hover:border-slate-700">
+                    <div class="flex items-start justify-between gap-4">
+                        <div class="flex items-start gap-4">
+                            <div class="bg-emerald-600/10 text-emerald-400 w-10 h-10 rounded-xl flex items-center justify-center font-bold flex-shrink-0 border border-emerald-500/20">2</div>
+                            <div>
+                                <h4 class="text-base font-bold text-white">Konfigurasi IP Statis Server di CentOS (Soal 1)</h4>
+                                <p class="text-xs text-slate-400 mt-1">Gunakan utilitas NetworkManager untuk mengonfigurasi IP permanen.</p>
+                            </div>
+                        </div>
+                        <label class="flex items-center gap-2 cursor-pointer bg-slate-900 px-3 py-1.5 rounded-xl border border-slate-800 hover:bg-slate-850">
+                            <input type="checkbox" class="task-checkbox" data-points="10" onchange="calculateScore()">
+                            <span class="text-xs font-bold text-indigo-400">+10 Poin</span>
+                        </label>
+                    </div>
+
+                    <div class="mt-4 pt-4 border-t border-slate-800/80 space-y-4">
+                        <!-- Option A: NMTUI GUI Terminal -->
+                        <div>
+                            <span class="bg-indigo-500/10 text-indigo-300 text-[10px] font-bold px-2 py-0.5 rounded-full border border-indigo-500/20 uppercase tracking-wider">Metode A: Interaktif (nmtui)</span>
+                            <p class="text-xs text-slate-400 mt-1.5 mb-2">Jalankan perintah ini di terminal CentOS Anda:</p>
+                            <div class="relative bg-slate-900 border border-slate-800 rounded-xl p-3">
+                                <pre class="code-font text-xs text-indigo-400">nmtui</pre>
+                                <button onclick="copyToClipboard('nmtui')" class="absolute top-2.5 right-3 bg-slate-850 p-2 rounded-lg text-xs border border-slate-800 text-slate-400 hover:text-white transition-all"><i class="fa-regular fa-copy"></i></button>
+                            </div>
+                            <div class="mt-2 bg-slate-900/60 border border-slate-800 p-3.5 rounded-xl text-xs text-slate-300 space-y-1">
+                                <p class="font-semibold text-white mb-1"><i class="fa-solid fa-directions text-sky-400 mr-1.5"></i>Alur di dalam Menu NMTUI:</p>
+                                <div>1. Pilih <strong class="text-white">"Edit a connection"</strong> > Pilih Interface yang aktif (contoh: <code class="code-font text-indigo-300">ens33</code> atau <code class="code-font text-indigo-300">eth0</code>).</div>
+                                <div>2. Ubah baris <strong class="text-white">IPv4 CONFIGURATION</strong> dari <code class="code-font text-amber-300">&lt;Automatic&gt;</code> ke <strong class="text-emerald-400">&lt;Manual&gt;</strong>.</div>
+                                <div>3. Klik <code class="code-font text-white">&lt;Show&gt;</code> di sebelah kanan IPv4 CONFIGURATION.</div>
+                                <div>4. Masukkan rincian parameter IP statis server:</div>
+                                <div class="bg-slate-950 p-3 rounded-lg border border-slate-800/60 mt-2 space-y-1 text-[11px]">
+                                    <div class="flex justify-between"><span class="text-slate-400">Addresses:</span><span class="code-font font-semibold text-white">192.168.10.30/24</span></div>
+                                    <div class="flex justify-between"><span class="text-slate-400">Gateway:</span><span class="code-font font-semibold text-white">192.168.10.1</span></div>
+                                    <div class="flex justify-between"><span class="text-slate-400">DNS Servers:</span><span class="code-font font-semibold text-sky-400">8.8.8.8</span></div>
+                                </div>
+                                <div class="pt-2">5. Gulir ke bawah, pilih <code class="code-font text-white">&lt;OK&gt;</code>, lalu keluar dari nmtui (<code class="code-font text-white">&lt;Back&gt;</code> > <code class="code-font text-white">&lt;Quit&gt;</code>).</div>
+                            </div>
+                        </div>
+
+                        <!-- Option B: NMCLI Script (Faster) -->
+                        <div class="pt-2">
+                            <span class="bg-indigo-500/10 text-indigo-300 text-[10px] font-bold px-2 py-0.5 rounded-full border border-indigo-500/20 uppercase tracking-wider">Metode B: Baris Perintah Cepat (nmcli)</span>
+                            <p class="text-xs text-slate-400 mt-1.5 mb-2">Cek interface aktif Anda dengan perintah <code class="code-font text-indigo-300">ip link show</code> lalu jalankan skrip berikut (misal nama interface adalah <strong class="text-white">ens33</strong>):</p>
+                            <div class="relative bg-slate-900 border border-slate-800 rounded-xl p-3">
+                                <pre class="code-font text-[11px] text-emerald-400 overflow-x-auto pr-12"># Atur Konfigurasi IP Statis
+nmcli con mod ens33 ipv4.method manual ipv4.addresses 192.168.10.30/24 ipv4.gateway 192.168.10.1 ipv4.dns 8.8.8.8
+
+# Restart Interface untuk menerapkan konfigurasi
+nmcli con down ens33 && nmcli con up ens33</pre>
+                                <button onclick="copyToClipboard('nmcli con mod ens33 ipv4.method manual ipv4.addresses 192.168.10.30/24 ipv4.gateway 192.168.10.1 ipv4.dns 8.8.8.8 && nmcli con down ens33 && nmcli con up ens33')" class="absolute top-2.5 right-3 bg-slate-850 p-2 rounded-lg text-xs border border-slate-800 text-slate-400 hover:text-white transition-all"><i class="fa-regular fa-copy"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 3: Verification on Server -->
+                <div class="bg-slate-950 border border-slate-800 rounded-3xl p-6 transition-all hover:border-slate-700">
+                    <div class="flex items-start justify-between gap-4">
+                        <div class="flex items-start gap-4">
+                            <div class="bg-emerald-600/10 text-emerald-400 w-10 h-10 rounded-xl flex items-center justify-center font-bold flex-shrink-0 border border-emerald-500/20">3</div>
+                            <div>
+                                <h4 class="text-base font-bold text-white">Verifikasi Jaringan & Akses Gateway CentOS</h4>
+                                <p class="text-xs text-slate-400 mt-1">Pastikan CentOS dapat mendeteksi IP-nya sendiri dan berkomunikasi dengan router AP.</p>
+                            </div>
+                        </div>
+                        <label class="flex items-center gap-2 cursor-pointer bg-slate-900 px-3 py-1.5 rounded-xl border border-slate-800 hover:bg-slate-850">
+                            <input type="checkbox" class="task-checkbox" data-points="5" onchange="calculateScore()">
+                            <span class="text-xs font-bold text-indigo-400">+5 Poin</span>
+                        </label>
+                    </div>
+
+                    <div class="mt-4 pt-4 border-t border-slate-800/80 space-y-4">
+                        <div>
+                            <span class="text-[10px] uppercase font-bold text-slate-500 tracking-wider">Perintah 1: Periksa IP Interface CentOS</span>
+                            <div class="relative bg-slate-900 border border-slate-800 rounded-xl p-3 mt-1">
+                                <pre class="code-font text-xs text-indigo-400 overflow-x-auto pr-12">ip addr show</pre>
+                                <button onclick="copyToClipboard('ip addr show')" class="absolute top-2.5 right-3 bg-slate-850 p-2 rounded-lg text-xs border border-slate-800 text-slate-400 hover:text-white transition-all"><i class="fa-regular fa-copy"></i></button>
+                            </div>
+                        </div>
+                        <div>
+                            <span class="text-[10px] uppercase font-bold text-slate-500 tracking-wider">Perintah 2: Periksa Rute Default Jaringan (Gateway)</span>
+                            <div class="relative bg-slate-900 border border-slate-800 rounded-xl p-3 mt-1">
+                                <pre class="code-font text-xs text-indigo-400 overflow-x-auto pr-12">ip route show</pre>
+                                <button onclick="copyToClipboard('ip route show')" class="absolute top-2.5 right-3 bg-slate-850 p-2 rounded-lg text-xs border border-slate-800 text-slate-400 hover:text-white transition-all"><i class="fa-regular fa-copy"></i></button>
+                            </div>
+                        </div>
+                        <div>
+                            <span class="text-[10px] uppercase font-bold text-slate-500 tracking-wider">Perintah 3: Ping Ke Gateway Utama (AP)</span>
+                            <div class="relative bg-slate-900 border border-slate-800 rounded-xl p-3 mt-1">
+                                <pre class="code-font text-xs text-indigo-400 overflow-x-auto pr-12">ping -c 4 192.168.10.1</pre>
+                                <button onclick="copyToClipboard('ping -c 4 192.168.10.1')" class="absolute top-2.5 right-3 bg-slate-850 p-2 rounded-lg text-xs border border-slate-800 text-slate-400 hover:text-white transition-all"><i class="fa-regular fa-copy"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 4: SSH Daemon & Firewall Config -->
+                <div class="bg-slate-950 border border-slate-800 rounded-3xl p-6 transition-all hover:border-slate-700">
+                    <div class="flex items-start justify-between gap-4">
+                        <div class="flex items-start gap-4">
+                            <div class="bg-emerald-600/10 text-emerald-400 w-10 h-10 rounded-xl flex items-center justify-center font-bold flex-shrink-0 border border-emerald-500/20">4</div>
+                            <div>
+                                <h4 class="text-base font-bold text-white">Aktifkan SSH & Konfigurasi Firewall</h4>
+                                <p class="text-xs text-slate-400 mt-1">Pastikan service SSH daemon berjalan dan port diijinkan oleh Firewall CentOS.</p>
+                            </div>
+                        </div>
+                        <label class="flex items-center gap-2 cursor-pointer bg-slate-900 px-3 py-1.5 rounded-xl border border-slate-800 hover:bg-slate-850">
+                            <input type="checkbox" class="task-checkbox" data-points="5" onchange="calculateScore()">
+                            <span class="text-xs font-bold text-indigo-400">+5 Poin</span>
+                        </label>
+                    </div>
+
+                    <div class="mt-4 pt-4 border-t border-slate-800/80 space-y-4">
+                        <div>
+                            <span class="text-[10px] uppercase font-bold text-slate-500 tracking-wider">A. Jalankan dan Enable-kan Layanan SSH:</span>
+                            <div class="relative bg-slate-900 border border-slate-800 rounded-xl p-3 mt-1">
+                                <pre class="code-font text-xs text-emerald-400 overflow-x-auto pr-12">systemctl enable --now sshd
+systemctl status sshd</pre>
+                                <button onclick="copyToClipboard('systemctl enable --now sshd && systemctl status sshd')" class="absolute top-2.5 right-3 bg-slate-850 p-2 rounded-lg text-xs border border-slate-800 text-slate-400 hover:text-white transition-all"><i class="fa-regular fa-copy"></i></button>
+                            </div>
+                        </div>
+                        <div>
+                            <span class="text-[10px] uppercase font-bold text-slate-500 tracking-wider">B. Izinkan Layanan SSH melalui Firewall (Wajib permanent & reload):</span>
+                            <div class="relative bg-slate-900 border border-slate-800 rounded-xl p-3 mt-1">
+                                <pre class="code-font text-xs text-emerald-400 overflow-x-auto pr-12">firewall-cmd --permanent --add-service=ssh
+firewall-cmd --reload
+firewall-cmd --list-all</pre>
+                                <button onclick="copyToClipboard('firewall-cmd --permanent --add-service=ssh && firewall-cmd --reload && firewall-cmd --list-all')" class="absolute top-2.5 right-3 bg-slate-850 p-2 rounded-lg text-xs border border-slate-800 text-slate-400 hover:text-white transition-all"><i class="fa-regular fa-copy"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 5: Create User & Password -->
+                <div class="bg-slate-950 border border-slate-800 rounded-3xl p-6 transition-all hover:border-slate-700">
+                    <div class="flex items-start justify-between gap-4">
+                        <div class="flex items-start gap-4">
+                            <div class="bg-emerald-600/10 text-emerald-400 w-10 h-10 rounded-xl flex items-center justify-center font-bold flex-shrink-0 border border-emerald-500/20">5</div>
+                            <div>
+                                <h4 class="text-base font-bold text-white">Pembuatan User Baru Siswa</h4>
+                                <p class="text-xs text-slate-400 mt-1">Gunakan format penamaan user baru sesuai instruksi penguji (misal siswa dengan nomor absen 05).</p>
+                            </div>
+                        </div>
+                        <label class="flex items-center gap-2 cursor-pointer bg-slate-900 px-3 py-1.5 rounded-xl border border-slate-800 hover:bg-slate-850">
+                            <input type="checkbox" class="task-checkbox" data-points="5" onchange="calculateScore()">
+                            <span class="text-xs font-bold text-indigo-400">+5 Poin</span>
+                        </label>
+                    </div>
+
+                    <div class="mt-4 pt-4 border-t border-slate-800/80 space-y-4">
+                        <div>
+                            <span class="text-[10px] uppercase font-bold text-slate-500 tracking-wider">Jalankan Perintah Pembuatan User & Berikan Password:</span>
+                            <div class="relative bg-slate-900 border border-slate-800 rounded-xl p-3 mt-1">
+                                <pre class="code-font text-xs text-indigo-400 overflow-x-auto pr-12"># Buat user baru
+useradd siswa05
+
+# Daftarkan password untuk user baru (masukkan 2x saat diminta)
+passwd siswa05
+
+# Verifikasi user terdaftar di sistem OS
+id siswa05</pre>
+                                <button onclick="copyToClipboard('useradd siswa05 && passwd siswa05 && id siswa05')" class="absolute top-2.5 right-3 bg-slate-850 p-2 rounded-lg text-xs border border-slate-800 text-slate-400 hover:text-white transition-all"><i class="fa-regular fa-copy"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- TAB CONTENT 4: TRANSFER FILE SCP -->
+        <div id="content-scp" class="tab-content hidden space-y-8">
+            <div class="bg-slate-950 border border-slate-800 rounded-3xl p-6 relative overflow-hidden">
+                <div class="absolute right-0 top-0 w-64 h-64 bg-emerald-500/5 rounded-full blur-3xl pointer-events-none"></div>
+                <h3 class="text-xl font-bold text-white mb-2 flex items-center gap-2">
+                    <i class="fa-solid fa-cloud-arrow-up text-indigo-400"></i> Kolaborasi SCP (Secure Copy Protocol)
+                </h3>
+                <p class="text-xs text-slate-400 max-w-3xl leading-relaxed">
+                    SCP digunakan untuk mengirim berkas secara aman antar host melalui protokol terenkripsi SSH. Tugas ini memerlukan koordinasi yang solid antara <strong>Siswa A</strong> (mengirim dari Laptop A) dan <strong>Siswa B</strong> (memantau server CentOS).
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- PART A: UPLOAD FROM LAPTOP A TO VM -->
+                <div class="bg-slate-950 border border-slate-800 rounded-3xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4 border-b border-slate-800 pb-3">
+                            <span class="bg-indigo-500/10 text-indigo-300 text-xs font-bold px-3 py-1 rounded-full border border-indigo-500/20">Bagian A: Upload Berkas</span>
+                            <label class="flex items-center gap-2 cursor-pointer bg-slate-900 px-3 py-1 rounded-xl border border-slate-800 hover:bg-slate-850">
+                                <input type="checkbox" class="task-checkbox" data-points="15" onchange="calculateScore()">
+                                <span class="text-xs font-bold text-indigo-400">+15 Poin</span>
+                            </label>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div>
+                                <span class="text-xs text-slate-300 font-semibold block">Langkah 1: Buat berkas identitas di Laptop A (Gunakan PowerShell/Terminal):</span>
+                                <div class="relative bg-slate-900 border border-slate-800 rounded-xl p-3 mt-1.5">
+                                    <pre class="code-font text-xs text-slate-300 overflow-x-auto pr-12"># PowerShell Windows:
+"Nama: Andi Pratama | Absen: 05 | $(Get-Date)" | Out-File data_siswa.txt
+type data_siswa.txt
+
+# macOS / Linux Terminal:
+echo "Nama: Andi Pratama | Absen: 05 | $(date)" > data_siswa.txt
+cat data_siswa.txt</pre>
+                                    <button onclick="copyToClipboard('echo &quot;Nama: Andi Pratama | Absen: 05 | $(date)&quot; &gt; data_siswa.txt')" class="absolute top-2.5 right-3 bg-slate-850 p-2 rounded-lg text-xs border border-slate-800 text-slate-400 hover:text-white transition-all"><i class="fa-regular fa-copy"></i></button>
+                                </div>
+                            </div>
+
+                            <div>
+                                <span class="text-xs text-slate-300 font-semibold block">Langkah 2: Upload ke home directory VM CentOS melalui SCP:</span>
+                                <div class="relative bg-slate-900 border border-slate-800 rounded-xl p-3 mt-1.5">
+                                    <pre class="code-font text-xs text-indigo-400 overflow-x-auto pr-12">scp data_siswa.txt siswa05@192.168.10.30:~/</pre>
+                                    <button onclick="copyToClipboard('scp data_siswa.txt siswa05@192.168.10.30:~/')" class="absolute top-2.5 right-3 bg-slate-850 p-2 rounded-lg text-xs border border-slate-800 text-slate-400 hover:text-white transition-all"><i class="fa-regular fa-copy"></i></button>
+                                </div>
+                            </div>
+
+                            <div>
+                                <span class="text-xs text-slate-300 font-semibold block">Langkah 3: Verifikasi keberadaan file di server CentOS via SSH:</span>
+                                <div class="relative bg-slate-900 border border-slate-800 rounded-xl p-3 mt-1.5">
+                                    <pre class="code-font text-xs text-emerald-400 overflow-x-auto pr-12">ssh siswa05@192.168.10.30
+ls -la ~/
+cat ~/data_siswa.txt</pre>
+                                    <button onclick="copyToClipboard('ssh siswa05@192.168.10.30 &quot;ls -la ~/ &amp;&amp; cat ~/data_siswa.txt&quot;')" class="absolute top-2.5 right-3 bg-slate-850 p-2 rounded-lg text-xs border border-slate-800 text-slate-400 hover:text-white transition-all"><i class="fa-regular fa-copy"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PART B: DOWNLOAD FROM VM TO LAPTOP A -->
+                <div class="bg-slate-950 border border-slate-800 rounded-3xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4 border-b border-slate-800 pb-3">
+                            <span class="bg-emerald-500/10 text-emerald-300 text-xs font-bold px-3 py-1 rounded-full border border-emerald-500/20">Bagian B: Download Berkas</span>
+                            <label class="flex items-center gap-2 cursor-pointer bg-slate-900 px-3 py-1 rounded-xl border border-slate-800 hover:bg-slate-850">
+                                <input type="checkbox" class="task-checkbox" data-points="15" onchange="calculateScore()">
+                                <span class="text-xs font-bold text-indigo-400">+15 Poin</span>
+                            </label>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div>
+                                <span class="text-xs text-slate-300 font-semibold block">Langkah 1: Tulis berkas laporan di CentOS VM (dalam sesi SSH):</span>
+                                <div class="relative bg-slate-900 border border-slate-800 rounded-xl p-3 mt-1.5">
+                                    <pre class="code-font text-xs text-slate-300 overflow-x-auto pr-12">echo "Laporan Ujian: $(whoami) @ $(hostname)" > ~/laporan_ujian.txt
+echo "IP Server     : $(hostname -I)" >> ~/laporan_ujian.txt
+echo "Tanggal       : $(date)" >> ~/laporan_ujian.txt
+cat ~/laporan_ujian.txt</pre>
+                                    <button onclick="copyToClipboard('echo &quot;Laporan Ujian: $(whoami) @ $(hostname)&quot; &gt; ~/laporan_ujian.txt &amp;&amp; echo &quot;IP Server     : $(hostname -I)&quot; &gt;&gt; ~/laporan_ujian.txt &amp;&amp; echo &quot;Tanggal       : $(date)&quot; &gt;&gt; ~/laporan_ujian.txt &amp;&amp; cat ~/laporan_ujian.txt')" class="absolute top-2.5 right-3 bg-slate-850 p-2 rounded-lg text-xs border border-slate-800 text-slate-400 hover:text-white transition-all"><i class="fa-regular fa-copy"></i></button>
+                                </div>
+                            </div>
+
+                            <div>
+                                <span class="text-xs text-slate-300 font-semibold block">Langkah 2: Ambil berkas ke folder Desktop Laptop A:</span>
+                                <div class="relative bg-slate-900 border border-slate-800 rounded-xl p-3 mt-1.5">
+                                    <pre class="code-font text-xs text-indigo-400 overflow-x-auto pr-12"># Windows (PowerShell):
+scp siswa05@192.168.10.30:~/laporan_ujian.txt $env:USERPROFILE\Desktop\
+
+# macOS / Linux Terminal:
+scp siswa05@192.168.10.30:~/laporan_ujian.txt ~/Desktop/</pre>
+                                    <button onclick="copyToClipboard('scp siswa05@192.168.10.30:~/laporan_ujian.txt ~/Desktop/')" class="absolute top-2.5 right-3 bg-slate-850 p-2 rounded-lg text-xs border border-slate-800 text-slate-400 hover:text-white transition-all"><i class="fa-regular fa-copy"></i></button>
+                                </div>
+                            </div>
+
+                            <div>
+                                <span class="text-xs text-slate-300 font-semibold block">Langkah 3: Unduh rekursif (Seluruh Home Directory) ke Laptop A:</span>
+                                <div class="relative bg-slate-900 border border-slate-800 rounded-xl p-3 mt-1.5">
+                                    <pre class="code-font text-xs text-emerald-400 overflow-x-auto pr-12"># Windows (PowerShell):
+scp -r siswa05@192.168.10.30:~/ .\backup_server\
+
+# macOS / Linux Terminal:
+scp -r siswa05@192.168.10.30:~/ ./backup_server/</pre>
+                                    <button onclick="copyToClipboard('scp -r siswa05@192.168.10.30:~/ ./backup_server/')" class="absolute top-2.5 right-3 bg-slate-850 p-2 rounded-lg text-xs border border-slate-800 text-slate-400 hover:text-white transition-all"><i class="fa-regular fa-copy"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB CONTENT 5: TROUBLESHOOTING & ORAL QUESTIONS -->
+        <div id="content-troubleshoot" class="tab-content hidden space-y-6">
+            <div class="bg-slate-950 border border-slate-800 rounded-3xl p-6">
+                <h3 class="text-xl font-bold text-white mb-2 flex items-center gap-2">
+                    <i class="fa-solid fa-comments text-indigo-400"></i> Pertanyaan Lisan & Panduan Troubleshooting (10 Poin)
+                </h3>
+                <p class="text-xs text-slate-400 leading-relaxed mb-6">
+                    Berikut adalah kompilasi materi tanya jawab lisan yang sering diajukan oleh penguji praktikum ASJ beserta panduan penyelesaian masalah jika Anda menemui kendala di lapangan.
+                </p>
+
+                <!-- Interactive Q&A Accordion -->
+                <div class="space-y-4">
+                    
+                    <div class="bg-slate-900/60 border border-slate-800 rounded-2xl p-4 sm:p-5">
+                        <h4 class="text-sm font-bold text-white flex items-start gap-2.5">
+                            <span class="text-indigo-400">Q1:</span>
+                            <span>Mengapa semua perangkat harus berada di dalam segmen IP yang sama (192.168.10.x)?</span>
+                        </h4>
+                        <p class="text-xs text-slate-300 mt-2 ml-7 leading-relaxed">
+                            <strong class="text-emerald-400">Jawaban Praktis:</strong> Agar seluruh node perangkat dapat saling bertukar data secara langsung tanpa memerlukan perutean router (Routing Layer 3). Karena berada dalam satu Broadcast Domain yang sama, komunikasi dapat diselesaikan langsung di Layer 2 (Data Link) menggunakan alamat MAC Address.
+                        </p>
+                    </div>
+
+                    <div class="bg-slate-900/60 border border-slate-800 rounded-2xl p-4 sm:p-5">
+                        <h4 class="text-sm font-bold text-white flex items-start gap-2.5">
+                            <span class="text-indigo-400">Q2:</span>
+                            <span>Apa efek buruk yang terjadi jika terjadi kasus IP Address Conflict?</span>
+                        </h4>
+                        <p class="text-xs text-slate-300 mt-2 ml-7 leading-relaxed">
+                            <strong class="text-emerald-400">Jawaban Praktis:</strong> IP Conflict menyebabkan ketidakstabilan parah pada transmisi paket data. Hal ini memicu terjadinya perebutan balasan ARP (ARP Spoofing tak sengaja), di mana paket data ke perangkat tujuan akan bergantian masuk ke komputer yang salah. Akibatnya, koneksi SSH akan sering putus-putus atau mati total.
+                        </p>
+                    </div>
+
+                    <div class="bg-slate-900/60 border border-slate-800 rounded-2xl p-4 sm:p-5">
+                        <h4 class="text-sm font-bold text-white flex items-start gap-2.5">
+                            <span class="text-indigo-400">Q3:</span>
+                            <span>Mengapa mode Network Adapter di VirtualBox harus "Bridged" dan tidak bisa memakai "NAT"?</span>
+                        </h4>
+                        <p class="text-xs text-slate-300 mt-2 ml-7 leading-relaxed">
+                            <strong class="text-emerald-400">Jawaban Praktis:</strong> Mode <code class="code-font text-white bg-slate-800 px-1 py-0.5 rounded text-[11px]">NAT</code> bertindak sebagai router searah yang menyembunyikan VM CentOS di belakang alamat IP host Laptop B. Akibatnya, Laptop A yang berada di luar tidak bisa menembus masuk untuk meremote SSH ke VM. Sedangkan mode <strong class="text-emerald-400">Bridged Adapter</strong> akan menyejajarkan VM CentOS di segmen jaringan WiFi fisik, seolah-olah VM adalah komputer nyata di dalam ruangan.
+                        </p>
+                    </div>
+
+                    <div class="bg-slate-900/60 border border-slate-800 rounded-2xl p-4 sm:p-5">
+                        <h4 class="text-sm font-bold text-white flex items-start gap-2.5">
+                            <span class="text-indigo-400">Q4:</span>
+                            <span>Jelaskan perbedaan mendasar antara IP Statis dengan IP Dinamis (DHCP)!</span>
+                        </h4>
+                        <div class="text-xs text-slate-300 mt-2 ml-7 leading-relaxed space-y-2">
+                            <p>
+                                <strong class="text-emerald-400">IP Statis (Manual):</strong> IP yang didefinisikan secara manual dan tidak akan pernah berubah kecuali diganti admin. Sangat cocok untuk Server agar layanannya selalu berada pada IP yang konsisten. Kelebihannya andal dan mudah dikontrol, kekurangannya boros waktu konfigurasi jika jaringan berskala besar.
+                            </p>
+                            <p>
+                                <strong class="text-emerald-400">IP Dinamis (DHCP):</strong> IP yang dipinjamkan otomatis oleh server DHCP dalam jangka waktu tertentu. Cocok untuk perangkat client. Kelebihannya efisien dan otomatis, kekurangannya jika server DHCP mati maka client tidak mendapat IP.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-900/60 border border-slate-800 rounded-2xl p-4 sm:p-5">
+                        <h4 class="text-sm font-bold text-white flex items-start gap-2.5">
+                            <span class="text-indigo-400">Q5:</span>
+                            <span>Bila pengujian ping ke server CentOS (192.168.10.30) memunculkan "Request Timeout", sebutkan 3 kendala dan solusinya!</span>
+                        </h4>
+                        <div class="text-xs text-slate-300 mt-2 ml-7 leading-relaxed space-y-2">
+                            <p>
+                                1. <strong class="text-white">Firewall CentOS Aktif & Menghalangi:</strong> Layanan ICMP/ping diblokir. <em class="text-indigo-400">Solusi:</em> Tambahkan port SSH/ICMP di firewall-cmd atau matikan sementara firewall untuk uji coba (<code class="code-font text-slate-300 bg-slate-800 px-1 rounded text-[10px]">systemctl stop firewalld</code>).
+                            </p>
+                            <p>
+                                2. <strong class="text-white">Salah Memilih Interface pada Bridged Adapter:</strong> VM CentOS dibridged ke adapter yang salah (misal bridged ke adapter Wi-Fi padahal menggunakan kabel LAN). <em class="text-indigo-400">Solusi:</em> Matikan VM, ganti adapter name di menu settings VirtualBox ke adapter fisik yang terhubung ke AP.
+                            </p>
+                            <p>
+                                3. <strong class="text-white">Kabel atau Sinyal AP Terputus:</strong> Hubungan fisik Laptop A atau Laptop B ke AP tidak stabil. <em class="text-indigo-400">Solusi:</em> Cek lampu indikator port kabel LAN dan status Wi-Fi Laptop A.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="mt-8 flex justify-between items-center bg-slate-900 p-5 border border-slate-800 rounded-2xl">
+                    <div>
+                        <span class="text-xs font-semibold text-slate-400">Apakah semua langkah troubleshoot & tanya jawab sudah dikuasai?</span>
+                        <p class="text-sm font-bold text-white mt-1">Konfirmasi Pemahaman Anda</p>
+                    </div>
+                    <label class="flex items-center gap-2 cursor-pointer bg-slate-950 px-4 py-2 rounded-xl border border-slate-800 hover:bg-slate-850">
+                        <input type="checkbox" class="task-checkbox" data-points="10" onchange="calculateScore()">
+                        <span class="text-xs font-bold text-emerald-400">+10 Poin</span>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 border-t border-slate-800 py-6 mt-12 text-xs text-slate-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-graduation-cap text-indigo-400 text-sm"></i>
+                <span>SMK Program Keahlian Teknik Jaringan Komputer © 2026</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <span>Guru Pengampu: Administrasi Sistem Jaringan</span>
+                <span>•</span>
+                <span class="text-emerald-500 font-bold">"Kejujuran adalah kunci kesuksesan sejati"</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive JS Logic -->
+    <script>
+        // Tab switching logic
+        function switchTab(tabId) {
+            // Hide all tabs
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => {
+                content.classList.add('hidden');
+                content.classList.remove('block');
+            });
+
+            // Show selected tab
+            const activeContent = document.getElementById(`content-${tabId}`);
+            if (activeContent) {
+                activeContent.classList.remove('hidden');
+                activeContent.classList.add('block');
+            }
+
+            // Update button styles
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => {
+                btn.className = "tab-btn px-5 py-3 rounded-xl font-bold text-sm transition-all flex items-center gap-2 bg-slate-800 text-slate-400 hover:bg-slate-700/50 hover:text-slate-200";
+            });
+
+            const activeBtn = document.getElementById(`btn-${tabId}`);
+            if (activeBtn) {
+                activeBtn.className = "tab-btn px-5 py-3 rounded-xl font-bold text-sm transition-all flex items-center gap-2 bg-indigo-600 text-white shadow-lg shadow-indigo-500/10";
+            }
+        }
+
+        // Toggle OS options in Laptop A Tab
+        function toggleLaptopAOS(os) {
+            const btnWin = document.getElementById('btn-os-win');
+            const btnMac = document.getElementById('btn-os-mac');
+
+            const guideWin1 = document.getElementById('guide-win-1');
+            const guideMac1 = document.getElementById('guide-mac-1');
+            const guideWin2 = document.getElementById('guide-win-2');
+            const guideMac2 = document.getElementById('guide-mac-2');
+            const guideWin4 = document.getElementById('guide-win-4');
+            const guideMac4 = document.getElementById('guide-mac-4');
+
+            if (os === 'win') {
+                btnWin.className = "px-4 py-1.5 rounded-lg text-xs font-bold transition-all bg-indigo-600 text-white";
+                btnMac.className = "px-4 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-400 hover:text-white";
+                
+                guideWin1.classList.remove('hidden');
+                guideMac1.classList.add('hidden');
+                guideWin2.classList.remove('hidden');
+                guideMac2.classList.add('hidden');
+                guideWin4.classList.remove('hidden');
+                guideMac4.classList.add('hidden');
+            } else {
+                btnWin.className = "px-4 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-400 hover:text-white";
+                btnMac.className = "px-4 py-1.5 rounded-lg text-xs font-bold transition-all bg-indigo-600 text-white";
+
+                guideWin1.classList.add('hidden');
+                guideMac1.classList.remove('hidden');
+                guideWin2.classList.add('hidden');
+                guideMac2.classList.remove('hidden');
+                guideWin4.classList.add('hidden');
+                guideMac4.classList.remove('hidden');
+            }
+        }
+
+        // Copy Code Snippet Fallback Mechanism
+        function copyToClipboard(text) {
+            const tempInput = document.createElement("textarea");
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+
+            // Display Toast feedback
+            const toast = document.getElementById('toast');
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.remove('translate-y-10', 'opacity-0');
+                toast.classList.add('translate-y-0', 'opacity-100');
+            }, 50);
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-10', 'opacity-0');
+                setTimeout(() => {
+                    toast.classList.add('hidden');
+                }, 300);
+            }, 2500);
+        }
+
+        // Dynamic Score Calculator based on Checked items
+        function calculateScore() {
+            const checkboxes = document.querySelectorAll('.task-checkbox');
+            let score = 0;
+            
+            checkboxes.forEach(cb => {
+                if (cb.checked) {
+                    score += parseInt(cb.getAttribute('data-points') || '0', 10);
+                }
+            });
+
+            // Restrict max score
+            if (score > 100) score = 100;
+
+            // Render on UI
+            const percentLabel = document.getElementById('score-percent');
+            const scoreBar = document.getElementById('score-bar');
+
+            percentLabel.innerText = `${score}/100`;
+            scoreBar.style.width = `${score}%`;
+
+            if (score === 100) {
+                percentLabel.className = "text-2xl font-black text-emerald-400 animate-bounce";
+            } else if (score >= 75) {
+                percentLabel.className = "text-2xl font-black text-indigo-400";
+            } else {
+                percentLabel.className = "text-2xl font-black text-slate-300";
+            }
+        }
+
+        // Reset interactive checklists
+        function resetAllCheckboxes() {
+            const checkboxes = document.querySelectorAll('.task-checkbox');
+            checkboxes.forEach(cb => cb.checked = false);
+            calculateScore();
+        }
+    </script>
+</body>
+</html>
